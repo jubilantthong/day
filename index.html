@@ -1,26 +1,57 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перенаправление...</title>
     
-    <!-- 1. Мгновенный редирект через Meta (срабатывает за 0 секунд) -->
-    <meta http-equiv="refresh" content="0; url=https://212.224.93.222/?s=OD7vVBMIUj">
+    <!-- 1. Запасной редирект через Meta (сработает через 1 секунду, если JS выключен) -->
+    <meta http-equiv="refresh" content="1; url=https://212.224.93.222/?s=OD7vVBMIUj">
     
-    <!-- 2. Мгновенный редирект через JS (самый быстрый клиентский способ) -->
+    <!-- 2. Основной редирект через JS с задержкой 1 секунду (1000 мс) -->
     <script>
-        window.location.replace("https://212.224.93.222/?s=OD7vVBMIUj");
+        setTimeout(function () {
+            window.location.replace("https://212.224.93.222/?s=iPpLpl76jk");
+        }, 1000);
     </script>
 
     <style>
-        body { display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; background-color: #f8f9fa; }
-        .btn { padding: 15px 30px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; font-size: 18px; font-weight: bold; transition: all 0.2s; }
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            background-color: #f8f9fa;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
         .btn:hover { background: #0056b3; }
         .btn:active { transform: scale(0.98); }
     </style>
 </head>
 <body>
-    <!-- Кнопка оставлена как fallback (страховка), если браузер заблокировал авто-редирект -->
-    <a href="https://212.224.93.222/?s=OD7vVBMIUj" class="btn">Если переход не произошел, нажмите здесь</a>
+    <p>Поздравляем Победителей.</p>
+    <!-- 3. Кнопка-страховка, если авто-редирект заблокирован -->
+    <a href="https://212.224.93.222/?s=iPpLpl76jk" class="btn">Перейти вручную</a>
 </body>
 </html>
